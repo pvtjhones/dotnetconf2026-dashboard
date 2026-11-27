@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>.NET Conf 2026 — digest dashboard (EN)</title><style>
+:root{--bg:#0d0b17;--card:#171429;--card2:#1e1a35;--line:#2c2846;--txt:#e8e6f5;--mut:#9d97bd;--acc:#8b5cff;--acc2:#c084fc;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.55 'Segoe UI',system-ui,sans-serif;padding:0 0 60px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(135deg,#241a4d 0%,#171429 60%,#0d0b17 100%);border-bottom:1px solid var(--line);padding:46px 0 34px;margin-bottom:26px}
+h1{font-size:30px;letter-spacing:.3px}
+h1 b{color:var(--acc2)}
+.sub{color:var(--mut);margin-top:8px;font-size:15px}
+h2{font-size:19px;margin:38px 0 14px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:4px;height:20px;background:linear-gradient(#8b5cff,#ec4899);border-radius:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi b{font-size:24px;color:var(--acc2)}
+.kpi span{display:block;color:var(--mut);font-size:12.5px;margin-top:4px}
+.streams{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--txt);transition:.15s}
+.st:hover{border-color:var(--acc);transform:translateY(-2px)}
+.st b{display:block;font-size:14.5px}
+.st .m{color:var(--mut);font-size:12.5px;margin-top:6px}
+.st .m i{font-style:normal;color:var(--txt)}
+.tl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;margin-bottom:12px}
+.tl h3{font-size:14.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.tl h3 span{color:var(--mut);font-weight:400;font-size:12.5px}
+.bar{position:relative;height:46px;margin-top:10px;border-radius:8px;background:#221e3d;overflow:visible}
+.axis{display:flex;justify-content:space-between;color:#6c658f;font-size:10.5px;margin-top:5px}
+.blk{position:absolute;top:3px;bottom:3px;border-radius:5px;min-width:5px;cursor:pointer;color:#fff;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;opacity:.92;transition:.12s}
+.blk:hover{opacity:1;transform:scale(1.04);z-index:5;outline:1.5px solid #fff}
+#tip{position:fixed;pointer-events:none;background:#241f3f;border:1px solid var(--acc);border-radius:10px;padding:10px 13px;font-size:12.5px;max-width:330px;z-index:99;display:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#tip b{display:block;margin-bottom:2px}
+#tip span{color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 2px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;font-style:normal}
+.legend em{font-style:normal;color:var(--mut);font-size:12.5px}
+.topics{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.trow{display:grid;grid-template-columns:220px 1fr 44px;gap:12px;align-items:center;margin:7px 0;font-size:13.5px}
+.tbar{height:16px;border-radius:6px;background:#221e3d;overflow:hidden}
+.tbar i{display:block;height:100%;border-radius:6px}
+.tn{color:var(--mut);text-align:right}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.sgroup{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.sgroup h3{font-size:14px;margin-bottom:10px;color:var(--acc2)}
+.srow{display:flex;gap:12px;padding:5px 0;border-top:1px dashed #2c2846}
+.srow:first-of-type{border-top:none}
+.srow b{min-width:86px;color:var(--acc2);font-size:14px}
+.srow span{color:var(--mut);font-size:13px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+summary{cursor:pointer;padding:15px 18px;font-size:15px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";color:var(--acc);transition:.15s}
+details[open] summary::before{transform:rotate(90deg)}
+summary span{color:var(--mut);font-weight:400;font-size:12.5px;margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:8px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.6px}
+td.t{color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:10.5px;padding:1.5px 8px;border-radius:20px;color:#0d0b17;font-weight:700}
+td a{color:var(--acc2);text-decoration:none}
+td a:hover{text-decoration:underline}
+#q{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:10px 14px;font-size:14px;margin-bottom:14px}
+#q:focus{outline:none;border-color:var(--acc)}
+.prem{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px}
+.pr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;transition:.15s}
+.pr:hover{border-color:var(--acc)}
+.pr a{color:var(--txt);text-decoration:none;font-weight:600;font-size:14px}
+.pr a:hover{color:var(--acc2)}
+.pr .m{color:var(--mut);font-size:12.5px;margin-top:6px}
+.pr .d{color:var(--txt);font-size:12.5px;margin-top:7px;border-left:3px solid var(--acc);padding-left:10px}
+footer{margin-top:44px;color:#6c658f;font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:720px){.trow{grid-template-columns:130px 1fr 34px}.srow{flex-direction:column;gap:2px}.srow b{min-width:0}}
+</style></head><body>
+<header><div class="wrap"><h1>.NET Conf <b>2026</b> — digest dashboard</h1>
+<div class="sub">Full conference breakdown: 4 mega-streams (~37h) and 9 standalone premieres, processed from captions · November 10–13, 2026</div></div></header>
+<div class="wrap">
+<div class="kpis">
+<div class="kpi"><b>4 days</b><span>November 10–13, 2026, Redmond → worldwide</span></div>
+<div class="kpi"><b>37h 10m</b><span>of mega-streams, 100% summarized</span></div>
+<div class="kpi"><b>80</b><span>sessions in the digest (71 + 9 premieres)</span></div>
+<div class="kpi"><b>145.5K</b><span>total mega-stream views</span></div>
+<div class="kpi"><b>4h 01m</b><span>standalone premieres (on-demand)</span></div>
+</div>
+<h2>Mega-streams</h2><div class="streams">
+<a class="st" href="https://www.youtube.com/watch?v=SIBdHRrk8os" target="_blank"><b>Day 1 — product teams</b><div class="m">Nov 10 · <i>9:08:39</i> · 91,574 views · watch →</div></a>
+<a class="st" href="https://www.youtube.com/watch?v=2UpjQ01cBGE" target="_blank"><b>Day 2 — Visual Studio & Azure</b><div class="m">Nov 11 · <i>9:18:00</i> · 40,450 views · watch →</div></a>
+<a class="st" href="https://www.youtube.com/watch?v=TF6qzdKwl84" target="_blank"><b>Day 3 — Community Day 1</b><div class="m">Nov 12 · <i>9:22:01</i> · 7,699 views · watch →</div></a>
+<a class="st" href="https://www.youtube.com/watch?v=utUNTsYMkWs" target="_blank"><b>Day 4 — Community Day 2</b><div class="m">Nov 13 · <i>9:21:22</i> · 5,785 views · watch →</div></a>
+</div>
+<h2>Day timelines</h2><div class="legend">
+<span><i style="background:#8b5cf6"></i><em>Platform & announcements</em></span>
+<span><i style="background:#ec4899"></i><em>AI & agents</em></span>
+<span><i style="background:#6366f1"></i><em>C# language</em></span>
+<span><i style="background:#22c55e"></i><em>Web</em></span>
+<span><i style="background:#06b6d4"></i><em>Performance</em></span>
+<span><i style="background:#f59e0b"></i><em>Client: MAUI/WinUI/desktop</em></span>
+<span><i style="background:#ef4444"></i><em>Security</em></span>
+<span><i style="background:#eab308"></i><em>Cloud & DevOps</em></span>
+<span><i style="background:#14b8a6"></i><em>Architecture & testing</em></span>
+<span><i style="background:#3b82f6"></i><em>Data</em></span>
+</div>
+<div class="tl"><h3>Day 1 · Product team day<span>November 10, 2026 · The .NET 11 keynote: platform, C# 15, web, AI, runtime</span></h3>
+<div class="bar">
+<a class="blk" style="left:1.75%;width:8.77%;background:#8b5cf6" href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=600s" target="_blank" data-t="Opening keynote: launching .NET 11" data-s="Scott Hanselman, Damian Edwards + teams" data-m="50" data-o="00:10">1</a>
+<a class="blk" style="left:12.28%;width:5.26%;background:#6366f1" href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=4200s" target="_blank" data-t="What&#x27;s new in C# (union types)" data-s="Mads Torgersen, Dustin Campbell" data-m="30" data-o="01:10">2</a>
+<a class="blk" style="left:17.54%;width:5.26%;background:#22c55e" href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=6000s" target="_blank" data-t="ASP.NET Core and Blazor in .NET 11" data-s="Daniel Roth" data-m="30" data-o="01:40">3</a>
+<a class="blk" style="left:22.81%;width:5.26%;background:#06b6d4" href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=7800s" target="_blank" data-t="dotnet CLI on Native AOT" data-s="Chet Husk" data-m="30" data-o="02:10">4</a>
+<a class="blk" style="left:28.07%;width:5.26%;background:#f59e0b" href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=9600s" target="_blank" data-t="WinForms: a new visual style" data-s="Klaus Löffelmann" data-m="30" data-o="02:40">5</a>
+<a class="blk" style="left:33.33%;width:5.26%;background:#ec4899" href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=11400s" target="_blank" data-t="The .NET AI Stack" data-s="Luis Quintanilla" data-m="30" data-o="03:10">6</a>
+<a class="blk" style="left:38.77%;width:5.09%;background:#f59e0b" href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=13260s" target="_blank" data-t="What&#x27;s new in .NET MAUI" data-s="Gerald Versluis" data-m="29" data-o="03:41">7</a>
+<a class="blk" style="left:43.86%;width:5.26%;background:#06b6d4" href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=15000s" target="_blank" data-t="C# Dev Kit 11: a rebuilt engine" data-s="Drew Noakes and team" data-m="30" data-o="04:10">8</a>
+<a class="blk" style="left:49.12%;width:5.26%;background:#06b6d4" href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=16800s" target="_blank" data-t="Multithreaded MSBuild" data-s="Chet Husk" data-m="30" data-o="04:40">9</a>
+<a class="blk" style="left:54.39%;width:5.26%;background:#eab308" href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=18600s" target="_blank" data-t="What&#x27;s new in Aspire" data-s="Maddy Montaquila, Damian Edwards" data-m="30" data-o="05:10">10</a>
+<a class="blk" style="left:59.65%;width:5.26%;background:#ef4444" href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=20400s" target="_blank" data-t=".NET security: MSRC year in review" data-s="Barry Dorrans" data-m="30" data-o="05:40">11</a>
+<a class="blk" style="left:64.91%;width:5.26%;background:#ec4899" href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=22200s" target="_blank" data-t="GitHub Copilot for .NET + skills" data-s="Wendy Breiding" data-m="30" data-o="06:10">12</a>
+<a class="blk" style="left:70.00%;width:5.44%;background:#06b6d4" href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=23940s" target="_blank" data-t=".NET 11 Numerics" data-s="Tanner Gooding" data-m="31" data-o="06:39">13</a>
+<a class="blk" style="left:75.44%;width:5.26%;background:#ec4899" href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=25800s" target="_blank" data-t="Aspire: agent-first toolchain" data-s="Maddy Montaquila, Jose Perez Rodriguez" data-m="30" data-o="07:10">14</a>
+<a class="blk" style="left:80.70%;width:5.44%;background:#06b6d4" href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=27600s" target="_blank" data-t="Runtime vNext: Memory Safety + Runtime Async" data-s="Rich Lander, Andy Gocke" data-m="31" data-o="07:40">15</a>
+<a class="blk" style="left:86.14%;width:5.09%;background:#ef4444" href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=29460s" target="_blank" data-t="Post-quantum cryptography" data-s="Jeremy Barton" data-m="29" data-o="08:11">16</a>
+<a class="blk" style="left:91.23%;width:5.09%;background:#f59e0b" href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=31200s" target="_blank" data-t="dotnet run/test/watch for MAUI" data-s="Jonathan Peppers" data-m="29" data-o="08:40">17</a>
+</div><div class="axis">
+<span>0:00</span>
+<span>1:00</span>
+<span>2:00</span>
+<span>3:00</span>
+<span>4:00</span>
+<span>5:00</span>
+<span>6:00</span>
+<span>7:00</span>
+<span>8:00</span>
+<span>9:00</span>
+</div></div>
+<div class="tl"><h3>Day 2 · Visual Studio & Azure<span>November 11, 2026 · VS keynote, Copilot SDK, agentic development, Azure for .NET</span></h3>
+<div class="bar">
+<a class="blk" style="left:1.58%;width:8.77%;background:#8b5cf6" href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=540s" target="_blank" data-t="Visual Studio keynote" data-s="Mads Kristensen" data-m="50" data-o="00:09">1</a>
+<a class="blk" style="left:6.67%;width:5.44%;background:#ec4899" href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=2280s" target="_blank" data-t="State of AI in Visual Studio" data-s="Rachel, Barbara" data-m="31" data-o="00:38">2</a>
+<a class="blk" style="left:12.11%;width:5.44%;background:#8b5cf6" href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=4140s" target="_blank" data-t="~25 VS features in 30 minutes" data-s="Jason" data-m="31" data-o="01:09">3</a>
+<a class="blk" style="left:17.54%;width:4.56%;background:#eab308" href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=6000s" target="_blank" data-t="Git, worktrees and PRs inside VS" data-s="Sebastian" data-m="26" data-o="01:40">4</a>
+<a class="blk" style="left:22.11%;width:1.40%;background:#8b5cf6" href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=7560s" target="_blank" data-t="Cameo: the making of .NET Core" data-s="Scott Hanselman" data-m="8" data-o="02:06">5</a>
+<a class="blk" style="left:23.51%;width:4.39%;background:#06b6d4" href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=8040s" target="_blank" data-t="Diagnostics and the debugger agent" data-s="Harshada" data-m="25" data-o="02:14">6</a>
+<a class="blk" style="left:27.89%;width:5.26%;background:#22c55e" href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=9540s" target="_blank" data-t="Blazor Server in .NET 11" data-s="Daniel Roth" data-m="30" data-o="02:39">7</a>
+<a class="blk" style="left:33.16%;width:5.26%;background:#ec4899" href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=11340s" target="_blank" data-t="MCP C# SDK: stateless by default" data-s="Stephen Halter" data-m="30" data-o="03:09">8</a>
+<a class="blk" style="left:38.42%;width:5.44%;background:#f59e0b" href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=13140s" target="_blank" data-t="WinUI + agents: the winapp CLI" data-s="Niels Laute, Morten" data-m="31" data-o="03:39">9</a>
+<a class="blk" style="left:43.86%;width:5.26%;background:#ec4899" href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=15000s" target="_blank" data-t="Agentic UI with Blazor (AG-UI)" data-s="Daniel Roth" data-m="30" data-o="04:10">10</a>
+<a class="blk" style="left:49.12%;width:5.61%;background:#06b6d4" href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=16800s" target="_blank" data-t="CsWinRT 3.0" data-s="Raja, Sergio, Mano" data-m="32" data-o="04:40">11</a>
+<a class="blk" style="left:54.74%;width:4.74%;background:#ec4899" href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=18720s" target="_blank" data-t="Copilot upgrade agent (modernization)" data-s="Mika" data-m="27" data-o="05:12">12</a>
+<a class="blk" style="left:59.47%;width:5.26%;background:#f59e0b" href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=20340s" target="_blank" data-t="MAUI: giving AI eyes and hands" data-s="Gerald Versluis" data-m="30" data-o="05:39">13</a>
+<a class="blk" style="left:64.74%;width:5.44%;background:#f59e0b" href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=22140s" target="_blank" data-t="WinUI Reactor: MVU in pure C#" data-s="Alex" data-m="31" data-o="06:09">14</a>
+<a class="blk" style="left:70.18%;width:10.53%;background:#eab308" href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=24000s" target="_blank" data-t="Azure block: sandboxes, hosted skills, DTS, AI Gateway, SRE Agent" data-s="Matt and Paul" data-m="60" data-o="06:40">15</a>
+<a class="blk" style="left:80.70%;width:5.61%;background:#6366f1" href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=27600s" target="_blank" data-t="File-based apps in .NET 11" data-s="Damian Edwards" data-m="32" data-o="07:40">16</a>
+<a class="blk" style="left:86.32%;width:5.26%;background:#ec4899" href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=29520s" target="_blank" data-t="Microsoft Foundry for .NET" data-s="Bruno Capuano" data-m="30" data-o="08:12">17</a>
+<a class="blk" style="left:91.58%;width:4.56%;background:#3b82f6" href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=31320s" target="_blank" data-t="EF Core 11" data-s="EF team" data-m="26" data-o="08:42">18</a>
+</div><div class="axis">
+<span>0:00</span>
+<span>1:00</span>
+<span>2:00</span>
+<span>3:00</span>
+<span>4:00</span>
+<span>5:00</span>
+<span>6:00</span>
+<span>7:00</span>
+<span>8:00</span>
+<span>9:00</span>
+</div></div>
+<div class="tl"><h3>Day 3 · Community Day 1<span>November 12, 2026 · Community sessions: AI, production stories, architecture</span></h3>
+<div class="bar">
+<a class="blk" style="left:1.75%;width:5.09%;background:#ec4899" href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=600s" target="_blank" data-t="Tracing AI agents with Aspire" data-s="Sweta (Microsoft)" data-m="29" data-o="00:10">1</a>
+<a class="blk" style="left:6.84%;width:5.61%;background:#ec4899" href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=2340s" target="_blank" data-t="Telerik UI for Blazor + AI" data-s="Maya (Progress)" data-m="32" data-o="00:39">2</a>
+<a class="blk" style="left:12.46%;width:5.26%;background:#eab308" href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=4260s" target="_blank" data-t="Mini Services on Azure" data-s="Sean" data-m="30" data-o="01:11">3</a>
+<a class="blk" style="left:17.72%;width:4.74%;background:#f59e0b" href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=6060s" target="_blank" data-t="Terminal UI in .NET (Spectre.Console + Aspire)" data-s="Isaac Levin" data-m="27" data-o="01:41">4</a>
+<a class="blk" style="left:22.46%;width:5.61%;background:#22c55e" href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=7680s" target="_blank" data-t="Blazor WASM in production (ERP, AOT, SIMD)" data-s="James Hutchinson" data-m="32" data-o="02:08">5</a>
+<a class="blk" style="left:28.07%;width:5.26%;background:#ef4444" href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=9600s" target="_blank" data-t="Agentic pentester with 24 agents" data-s="Jürgen" data-m="30" data-o="02:40">6</a>
+<a class="blk" style="left:33.33%;width:5.26%;background:#eab308" href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=11400s" target="_blank" data-t="Cake: C# instead of YAML" data-s="Cake maintainer" data-m="30" data-o="03:10">7</a>
+<a class="blk" style="left:38.60%;width:5.26%;background:#ef4444" href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=13200s" target="_blank" data-t="DBSC: device-bound sessions" data-s="Wesley" data-m="30" data-o="03:40">8</a>
+<a class="blk" style="left:43.86%;width:5.26%;background:#14b8a6" href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=15000s" target="_blank" data-t="Async Rx.NET: 23,000 tests" data-s="Ian Griffiths" data-m="30" data-o="04:10">9</a>
+<a class="blk" style="left:49.12%;width:5.26%;background:#eab308" href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=16800s" target="_blank" data-t="Feature flags and OpenFeature" data-s="André Silva (CNCF)" data-m="30" data-o="04:40">10</a>
+<a class="blk" style="left:54.39%;width:5.26%;background:#ec4899" href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=18600s" target="_blank" data-t="Voice-powered ESP32 watch (Claude Code)" data-s="Ed Charbeneau" data-m="30" data-o="05:10">11</a>
+<a class="blk" style="left:59.65%;width:5.26%;background:#ec4899" href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=20400s" target="_blank" data-t="AI workflows + Uno Platform Studio" data-s="Sam" data-m="30" data-o="05:40">12</a>
+<a class="blk" style="left:65.26%;width:5.26%;background:#14b8a6" href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=22320s" target="_blank" data-t="Clean Architecture and the modular monolith" data-s="Steve Smith" data-m="30" data-o="06:12">13</a>
+<a class="blk" style="left:70.53%;width:5.61%;background:#ec4899" href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=24120s" target="_blank" data-t="How LLMs work (Markov to transformers)" data-s="Otto Dobretsberger" data-m="32" data-o="06:42">14</a>
+<a class="blk" style="left:76.14%;width:5.79%;background:#ec4899" href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=26040s" target="_blank" data-t="AI Architecture &amp; DevOps" data-s="Jeffrey Palermo" data-m="33" data-o="07:14">15</a>
+<a class="blk" style="left:81.93%;width:4.74%;background:#f59e0b" href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=28020s" target="_blank" data-t="Godot + C# 15" data-s="Michael Hawker" data-m="27" data-o="07:47">16</a>
+<a class="blk" style="left:86.67%;width:5.44%;background:#ec4899" href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=29640s" target="_blank" data-t="What Not to AI: the architect&#x27;s role" data-s="Michael Washington" data-m="31" data-o="08:14">17</a>
+<a class="blk" style="left:92.11%;width:4.39%;background:#f59e0b" href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=31500s" target="_blank" data-t="MAUI offline: sync and CoreCLR" data-s="Paul" data-m="25" data-o="08:45">18</a>
+</div><div class="axis">
+<span>0:00</span>
+<span>1:00</span>
+<span>2:00</span>
+<span>3:00</span>
+<span>4:00</span>
+<span>5:00</span>
+<span>6:00</span>
+<span>7:00</span>
+<span>8:00</span>
+<span>9:00</span>
+</div></div>
+<div class="tl"><h3>Day 4 · Community Day 2 (finale)<span>November 13, 2026 · Reliability, data, infrastructure, ecosystem</span></h3>
+<div class="bar">
+<a class="blk" style="left:1.75%;width:5.44%;background:#f59e0b" href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=600s" target="_blank" data-t="One Codebase, Two Worlds (Blazor + MAUI)" data-s="Shriram Shankaran (Syncfusion)" data-m="31" data-o="00:10">1</a>
+<a class="blk" style="left:7.19%;width:5.09%;background:#ec4899" href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=2460s" target="_blank" data-t="AI-powered community platform (append-only ledger)" data-s="AC (Mumbai)" data-m="29" data-o="00:41">2</a>
+<a class="blk" style="left:12.28%;width:5.44%;background:#6366f1" href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=4200s" target="_blank" data-t="Catching up with C# 9–14" data-s="Filip Ekberg" data-m="31" data-o="01:10">3</a>
+<a class="blk" style="left:17.72%;width:5.09%;background:#14b8a6" href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=6060s" target="_blank" data-t="The dual-write antipattern: outbox, CDC, saga" data-s="Barry Stahl" data-m="29" data-o="01:41">4</a>
+<a class="blk" style="left:22.81%;width:5.96%;background:#f59e0b" href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=7800s" target="_blank" data-t="Foldables with Avalonia" data-s="Javier Suárez" data-m="34" data-o="02:10">5</a>
+<a class="blk" style="left:28.77%;width:4.74%;background:#eab308" href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=9840s" target="_blank" data-t="A VS Code extension on a .NET analyzer" data-s="Erik Ejlskov Jensen" data-m="27" data-o="02:44">6</a>
+<a class="blk" style="left:33.51%;width:4.91%;background:#14b8a6" href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=11460s" target="_blank" data-t="Property-based and snapshot testing" data-s="Davide Bellone" data-m="28" data-o="03:11">7</a>
+<a class="blk" style="left:38.42%;width:5.61%;background:#eab308" href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=13140s" target="_blank" data-t="ASP.NET Core 11 + OpenTelemetry" data-s="Martin Costello (Grafana)" data-m="32" data-o="03:39">8</a>
+<a class="blk" style="left:44.04%;width:4.91%;background:#22c55e" href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=15060s" target="_blank" data-t="TSCLR / JSX Core / AstroSharp" data-s="David" data-m="28" data-o="04:11">9</a>
+<a class="blk" style="left:48.95%;width:5.26%;background:#3b82f6" href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=16740s" target="_blank" data-t="StackExchange.Redis v4" data-s="Marc Gravell" data-m="30" data-o="04:39">10</a>
+<a class="blk" style="left:54.21%;width:5.44%;background:#ec4899" href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=18540s" target="_blank" data-t="Durable execution: Temporal for AI agents" data-s="Cecil Phillip" data-m="31" data-o="05:09">11</a>
+<a class="blk" style="left:59.65%;width:5.26%;background:#6366f1" href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=20400s" target="_blank" data-t="C# 15 rough edges" data-s="Sadukie Dutkiewicz" data-m="30" data-o="05:40">12</a>
+<a class="blk" style="left:64.91%;width:5.61%;background:#22c55e" href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=22200s" target="_blank" data-t="BlazorKit (Oqtane)" data-s="Shaun Walker" data-m="32" data-o="06:10">13</a>
+<a class="blk" style="left:70.53%;width:5.09%;background:#eab308" href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=24120s" target="_blank" data-t="Pulumi: infrastructure as real code" data-s="Cam Soper" data-m="29" data-o="06:42">14</a>
+<a class="blk" style="left:75.61%;width:5.26%;background:#eab308" href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=25860s" target="_blank" data-t="Terraform and Bicep: governance" data-s="Mike Benkovich" data-m="30" data-o="07:11">15</a>
+<a class="blk" style="left:80.88%;width:5.44%;background:#14b8a6" href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=27660s" target="_blank" data-t="Orleans: distributed systems" data-s="Ryan" data-m="31" data-o="07:41">16</a>
+<a class="blk" style="left:86.32%;width:5.79%;background:#3b82f6" href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=29520s" target="_blank" data-t="Oracle + .NET 11: vectors, Deep Data Security" data-s="Alex Keh" data-m="33" data-o="08:12">17</a>
+<a class="blk" style="left:92.11%;width:4.39%;background:#14b8a6" href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=31500s" target="_blank" data-t="End-to-end testing: Selenium + axe + ZAP" data-s="Sultan (Lombiq)" data-m="25" data-o="08:45">18</a>
+</div><div class="axis">
+<span>0:00</span>
+<span>1:00</span>
+<span>2:00</span>
+<span>3:00</span>
+<span>4:00</span>
+<span>5:00</span>
+<span>6:00</span>
+<span>7:00</span>
+<span>8:00</span>
+<span>9:00</span>
+</div></div>
+<div id="tip"></div>
+<h2>Topic mix (71 sessions)</h2><div class="topics">
+<div class="trow"><span>AI & agents</span><span class="tbar"><i style="width:100%;background:#ec4899"></i></span><span class="tn">17</span></div>
+<div class="trow"><span>Client: MAUI/WinUI/desktop</span><span class="tbar"><i style="width:65%;background:#f59e0b"></i></span><span class="tn">11</span></div>
+<div class="trow"><span>Cloud & DevOps</span><span class="tbar"><i style="width:59%;background:#eab308"></i></span><span class="tn">10</span></div>
+<div class="trow"><span>Performance</span><span class="tbar"><i style="width:41%;background:#06b6d4"></i></span><span class="tn">7</span></div>
+<div class="trow"><span>Architecture & testing</span><span class="tbar"><i style="width:35%;background:#14b8a6"></i></span><span class="tn">6</span></div>
+<div class="trow"><span>Web</span><span class="tbar"><i style="width:29%;background:#22c55e"></i></span><span class="tn">5</span></div>
+<div class="trow"><span>Platform & announcements</span><span class="tbar"><i style="width:24%;background:#8b5cf6"></i></span><span class="tn">4</span></div>
+<div class="trow"><span>C# language</span><span class="tbar"><i style="width:24%;background:#6366f1"></i></span><span class="tn">4</span></div>
+<div class="trow"><span>Security</span><span class="tbar"><i style="width:24%;background:#ef4444"></i></span><span class="tn">4</span></div>
+<div class="trow"><span>Data</span><span class="tbar"><i style="width:18%;background:#3b82f6"></i></span><span class="tn">3</span></div>
+</div>
+<h2>Key numbers of the conference</h2><div class="stats">
+<div class="sgroup"><h3>Platform & CLI</h3>
+<div class="srow"><b>×3</b><span>growth in dotnet CLI usage in a year</span></div>
+<div class="srow"><b>27</b><span>user-reported VS bugs fixed per work day</span></div>
+<div class="srow"><b>−53 MB</b><span>SDK tarball deduplication (compressed)</span></div>
+<div class="srow"><b>10/11/2026</b><span>end of support for .NET 8 and .NET 9</span></div>
+</div>
+<div class="sgroup"><h3>Performance</h3>
+<div class="srow"><b>0 B</b><span>Runtime Async allocations at 32 frames</span></div>
+<div class="srow"><b>×160</b><span>tensor speedup (16 µs → 0.1 µs)</span></div>
+<div class="srow"><b>+30%</b><span>Kestrel throughput on malformed requests</span></div>
+<div class="srow"><b>4×</b><span>RPS and −65% allocations: fetch-metadata CSRF</span></div>
+<div class="srow"><b>13×</b><span>faster CsWinRT 3.0 builds (115 s CPU → 9 s)</span></div>
+<div class="srow"><b>80 ms</b><span>dotnet --version on Native AOT</span></div>
+</div>
+<div class="sgroup"><h3>Tools & agents</h3>
+<div class="srow"><b>−77%</b><span>workspace load time in C# Dev Kit 11</span></div>
+<div class="srow"><b>−80%</b><span>Dev Kit memory («5 copies fit where one did»)</span></div>
+<div class="srow"><b>36 s → 2 s</b><span>incremental build via BuildX</span></div>
+<div class="srow"><b>34 s → 0.9 s</b><span>no-op build (−97%)</span></div>
+<div class="srow"><b>−50%</b><span>Roslyn memory with 3–4 concurrent agents</span></div>
+<div class="srow"><b>170</b><span>C# scenarios in the team's agent benchmark</span></div>
+</div>
+<div class="sgroup"><h3>Client & mobile</h3>
+<div class="srow"><b>×2.4</b><span>MAUI app startup on CoreCLR</span></div>
+<div class="srow"><b>−14%</b><span>MAUI app size</span></div>
+<div class="srow"><b>1,600</b><span>PRs/month in MAUI, 80% authored by Copilot</span></div>
+<div class="srow"><b>18M</b><span>foldables shipped in 2025</span></div>
+<div class="srow"><b>10</b><span>regions in the speaker's Orleans cluster</span></div>
+</div>
+<div class="sgroup"><h3>AI & data</h3>
+<div class="srow"><b>90K</b><span>Aspire users (doubled in a year)</span></div>
+<div class="srow"><b>99%</b><span>decision-model confidence in ticket routing</span></div>
+<div class="srow"><b>×5</b><span>faster EF vector search (912 → 180 ms)</span></div>
+<div class="srow"><b>~100%</b><span>hit rate for server-assisted Redis cache</span></div>
+<div class="srow"><b>24</b><span>agents in the LlmTornado pentester</span></div>
+</div>
+<div class="sgroup"><h3>Security</h3>
+<div class="srow"><b>84 → 2,622</b><span>MSRC reports in a year (AI-assisted research)</span></div>
+<div class="srow"><b>12 → 97</b><span>CVEs on Patch Tuesday</span></div>
+<div class="srow"><b>$1.01M</b><span>bug bounty paid (+$375K)</span></div>
+<div class="srow"><b>minutes</b><span>cookie lifetime with DBSC instead of days</span></div>
+</div>
+</div>
+<h2>Program (with timecodes)</h2>
+<input id="q" type="search" placeholder="Filter by title, speaker, topic…">
+<details><summary>Day 1 · Product team day<span>17 sessions · November 10, 2026</span></summary><table>
+<tr><th>#</th><th>Stream</th><th>Session</th><th>Speaker</th><th>Topic</th><th></th></tr>
+<tr class="sess"><td>1</td><td class="t">00:10</td><td>Opening keynote: launching .NET 11</td><td>Scott Hanselman, Damian Edwards + teams</td><td><span class="chip" style="background:#8b5cf6">Platform</span></td><td><a href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=600s" target="_blank">▶ 00:10</a></td></tr>
+<tr class="sess"><td>2</td><td class="t">01:10</td><td>What&#x27;s new in C# (union types)</td><td>Mads Torgersen, Dustin Campbell</td><td><span class="chip" style="background:#6366f1">C#</span></td><td><a href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=4200s" target="_blank">▶ 01:10</a></td></tr>
+<tr class="sess"><td>3</td><td class="t">01:40</td><td>ASP.NET Core and Blazor in .NET 11</td><td>Daniel Roth</td><td><span class="chip" style="background:#22c55e">Web</span></td><td><a href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=6000s" target="_blank">▶ 01:40</a></td></tr>
+<tr class="sess"><td>4</td><td class="t">02:10</td><td>dotnet CLI on Native AOT</td><td>Chet Husk</td><td><span class="chip" style="background:#06b6d4">Performance</span></td><td><a href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=7800s" target="_blank">▶ 02:10</a></td></tr>
+<tr class="sess"><td>5</td><td class="t">02:40</td><td>WinForms: a new visual style</td><td>Klaus Löffelmann</td><td><span class="chip" style="background:#f59e0b">Client</span></td><td><a href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=9600s" target="_blank">▶ 02:40</a></td></tr>
+<tr class="sess"><td>6</td><td class="t">03:10</td><td>The .NET AI Stack</td><td>Luis Quintanilla</td><td><span class="chip" style="background:#ec4899">AI</span></td><td><a href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=11400s" target="_blank">▶ 03:10</a></td></tr>
+<tr class="sess"><td>7</td><td class="t">03:41</td><td>What&#x27;s new in .NET MAUI</td><td>Gerald Versluis</td><td><span class="chip" style="background:#f59e0b">Client</span></td><td><a href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=13260s" target="_blank">▶ 03:41</a></td></tr>
+<tr class="sess"><td>8</td><td class="t">04:10</td><td>C# Dev Kit 11: a rebuilt engine</td><td>Drew Noakes and team</td><td><span class="chip" style="background:#06b6d4">Performance</span></td><td><a href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=15000s" target="_blank">▶ 04:10</a></td></tr>
+<tr class="sess"><td>9</td><td class="t">04:40</td><td>Multithreaded MSBuild</td><td>Chet Husk</td><td><span class="chip" style="background:#06b6d4">Performance</span></td><td><a href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=16800s" target="_blank">▶ 04:40</a></td></tr>
+<tr class="sess"><td>10</td><td class="t">05:10</td><td>What&#x27;s new in Aspire</td><td>Maddy Montaquila, Damian Edwards</td><td><span class="chip" style="background:#eab308">Cloud</span></td><td><a href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=18600s" target="_blank">▶ 05:10</a></td></tr>
+<tr class="sess"><td>11</td><td class="t">05:40</td><td>.NET security: MSRC year in review</td><td>Barry Dorrans</td><td><span class="chip" style="background:#ef4444">Security</span></td><td><a href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=20400s" target="_blank">▶ 05:40</a></td></tr>
+<tr class="sess"><td>12</td><td class="t">06:10</td><td>GitHub Copilot for .NET + skills</td><td>Wendy Breiding</td><td><span class="chip" style="background:#ec4899">AI</span></td><td><a href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=22200s" target="_blank">▶ 06:10</a></td></tr>
+<tr class="sess"><td>13</td><td class="t">06:39</td><td>.NET 11 Numerics</td><td>Tanner Gooding</td><td><span class="chip" style="background:#06b6d4">Performance</span></td><td><a href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=23940s" target="_blank">▶ 06:39</a></td></tr>
+<tr class="sess"><td>14</td><td class="t">07:10</td><td>Aspire: agent-first toolchain</td><td>Maddy Montaquila, Jose Perez Rodriguez</td><td><span class="chip" style="background:#ec4899">AI</span></td><td><a href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=25800s" target="_blank">▶ 07:10</a></td></tr>
+<tr class="sess"><td>15</td><td class="t">07:40</td><td>Runtime vNext: Memory Safety + Runtime Async</td><td>Rich Lander, Andy Gocke</td><td><span class="chip" style="background:#06b6d4">Performance</span></td><td><a href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=27600s" target="_blank">▶ 07:40</a></td></tr>
+<tr class="sess"><td>16</td><td class="t">08:11</td><td>Post-quantum cryptography</td><td>Jeremy Barton</td><td><span class="chip" style="background:#ef4444">Security</span></td><td><a href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=29460s" target="_blank">▶ 08:11</a></td></tr>
+<tr class="sess"><td>17</td><td class="t">08:40</td><td>dotnet run/test/watch for MAUI</td><td>Jonathan Peppers</td><td><span class="chip" style="background:#f59e0b">Client</span></td><td><a href="https://www.youtube.com/watch?v=SIBdHRrk8os&t=31200s" target="_blank">▶ 08:40</a></td></tr>
+</table></details>
+<details><summary>Day 2 · Visual Studio & Azure<span>18 sessions · November 11, 2026</span></summary><table>
+<tr><th>#</th><th>Stream</th><th>Session</th><th>Speaker</th><th>Topic</th><th></th></tr>
+<tr class="sess"><td>1</td><td class="t">00:09</td><td>Visual Studio keynote</td><td>Mads Kristensen</td><td><span class="chip" style="background:#8b5cf6">Platform</span></td><td><a href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=540s" target="_blank">▶ 00:09</a></td></tr>
+<tr class="sess"><td>2</td><td class="t">00:38</td><td>State of AI in Visual Studio</td><td>Rachel, Barbara</td><td><span class="chip" style="background:#ec4899">AI</span></td><td><a href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=2280s" target="_blank">▶ 00:38</a></td></tr>
+<tr class="sess"><td>3</td><td class="t">01:09</td><td>~25 VS features in 30 minutes</td><td>Jason</td><td><span class="chip" style="background:#8b5cf6">Platform</span></td><td><a href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=4140s" target="_blank">▶ 01:09</a></td></tr>
+<tr class="sess"><td>4</td><td class="t">01:40</td><td>Git, worktrees and PRs inside VS</td><td>Sebastian</td><td><span class="chip" style="background:#eab308">Cloud</span></td><td><a href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=6000s" target="_blank">▶ 01:40</a></td></tr>
+<tr class="sess"><td>5</td><td class="t">02:06</td><td>Cameo: the making of .NET Core</td><td>Scott Hanselman</td><td><span class="chip" style="background:#8b5cf6">Platform</span></td><td><a href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=7560s" target="_blank">▶ 02:06</a></td></tr>
+<tr class="sess"><td>6</td><td class="t">02:14</td><td>Diagnostics and the debugger agent</td><td>Harshada</td><td><span class="chip" style="background:#06b6d4">Performance</span></td><td><a href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=8040s" target="_blank">▶ 02:14</a></td></tr>
+<tr class="sess"><td>7</td><td class="t">02:39</td><td>Blazor Server in .NET 11</td><td>Daniel Roth</td><td><span class="chip" style="background:#22c55e">Web</span></td><td><a href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=9540s" target="_blank">▶ 02:39</a></td></tr>
+<tr class="sess"><td>8</td><td class="t">03:09</td><td>MCP C# SDK: stateless by default</td><td>Stephen Halter</td><td><span class="chip" style="background:#ec4899">AI</span></td><td><a href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=11340s" target="_blank">▶ 03:09</a></td></tr>
+<tr class="sess"><td>9</td><td class="t">03:39</td><td>WinUI + agents: the winapp CLI</td><td>Niels Laute, Morten</td><td><span class="chip" style="background:#f59e0b">Client</span></td><td><a href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=13140s" target="_blank">▶ 03:39</a></td></tr>
+<tr class="sess"><td>10</td><td class="t">04:10</td><td>Agentic UI with Blazor (AG-UI)</td><td>Daniel Roth</td><td><span class="chip" style="background:#ec4899">AI</span></td><td><a href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=15000s" target="_blank">▶ 04:10</a></td></tr>
+<tr class="sess"><td>11</td><td class="t">04:40</td><td>CsWinRT 3.0</td><td>Raja, Sergio, Mano</td><td><span class="chip" style="background:#06b6d4">Performance</span></td><td><a href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=16800s" target="_blank">▶ 04:40</a></td></tr>
+<tr class="sess"><td>12</td><td class="t">05:12</td><td>Copilot upgrade agent (modernization)</td><td>Mika</td><td><span class="chip" style="background:#ec4899">AI</span></td><td><a href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=18720s" target="_blank">▶ 05:12</a></td></tr>
+<tr class="sess"><td>13</td><td class="t">05:39</td><td>MAUI: giving AI eyes and hands</td><td>Gerald Versluis</td><td><span class="chip" style="background:#f59e0b">Client</span></td><td><a href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=20340s" target="_blank">▶ 05:39</a></td></tr>
+<tr class="sess"><td>14</td><td class="t">06:09</td><td>WinUI Reactor: MVU in pure C#</td><td>Alex</td><td><span class="chip" style="background:#f59e0b">Client</span></td><td><a href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=22140s" target="_blank">▶ 06:09</a></td></tr>
+<tr class="sess"><td>15</td><td class="t">06:40</td><td>Azure block: sandboxes, hosted skills, DTS, AI Gateway, SRE Agent</td><td>Matt and Paul</td><td><span class="chip" style="background:#eab308">Cloud</span></td><td><a href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=24000s" target="_blank">▶ 06:40</a></td></tr>
+<tr class="sess"><td>16</td><td class="t">07:40</td><td>File-based apps in .NET 11</td><td>Damian Edwards</td><td><span class="chip" style="background:#6366f1">C#</span></td><td><a href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=27600s" target="_blank">▶ 07:40</a></td></tr>
+<tr class="sess"><td>17</td><td class="t">08:12</td><td>Microsoft Foundry for .NET</td><td>Bruno Capuano</td><td><span class="chip" style="background:#ec4899">AI</span></td><td><a href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=29520s" target="_blank">▶ 08:12</a></td></tr>
+<tr class="sess"><td>18</td><td class="t">08:42</td><td>EF Core 11</td><td>EF team</td><td><span class="chip" style="background:#3b82f6">Data</span></td><td><a href="https://www.youtube.com/watch?v=2UpjQ01cBGE&t=31320s" target="_blank">▶ 08:42</a></td></tr>
+</table></details>
+<details><summary>Day 3 · Community Day 1<span>18 sessions · November 12, 2026</span></summary><table>
+<tr><th>#</th><th>Stream</th><th>Session</th><th>Speaker</th><th>Topic</th><th></th></tr>
+<tr class="sess"><td>1</td><td class="t">00:10</td><td>Tracing AI agents with Aspire</td><td>Sweta (Microsoft)</td><td><span class="chip" style="background:#ec4899">AI</span></td><td><a href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=600s" target="_blank">▶ 00:10</a></td></tr>
+<tr class="sess"><td>2</td><td class="t">00:39</td><td>Telerik UI for Blazor + AI</td><td>Maya (Progress)</td><td><span class="chip" style="background:#ec4899">AI</span></td><td><a href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=2340s" target="_blank">▶ 00:39</a></td></tr>
+<tr class="sess"><td>3</td><td class="t">01:11</td><td>Mini Services on Azure</td><td>Sean</td><td><span class="chip" style="background:#eab308">Cloud</span></td><td><a href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=4260s" target="_blank">▶ 01:11</a></td></tr>
+<tr class="sess"><td>4</td><td class="t">01:41</td><td>Terminal UI in .NET (Spectre.Console + Aspire)</td><td>Isaac Levin</td><td><span class="chip" style="background:#f59e0b">Client</span></td><td><a href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=6060s" target="_blank">▶ 01:41</a></td></tr>
+<tr class="sess"><td>5</td><td class="t">02:08</td><td>Blazor WASM in production (ERP, AOT, SIMD)</td><td>James Hutchinson</td><td><span class="chip" style="background:#22c55e">Web</span></td><td><a href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=7680s" target="_blank">▶ 02:08</a></td></tr>
+<tr class="sess"><td>6</td><td class="t">02:40</td><td>Agentic pentester with 24 agents</td><td>Jürgen</td><td><span class="chip" style="background:#ef4444">Security</span></td><td><a href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=9600s" target="_blank">▶ 02:40</a></td></tr>
+<tr class="sess"><td>7</td><td class="t">03:10</td><td>Cake: C# instead of YAML</td><td>Cake maintainer</td><td><span class="chip" style="background:#eab308">Cloud</span></td><td><a href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=11400s" target="_blank">▶ 03:10</a></td></tr>
+<tr class="sess"><td>8</td><td class="t">03:40</td><td>DBSC: device-bound sessions</td><td>Wesley</td><td><span class="chip" style="background:#ef4444">Security</span></td><td><a href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=13200s" target="_blank">▶ 03:40</a></td></tr>
+<tr class="sess"><td>9</td><td class="t">04:10</td><td>Async Rx.NET: 23,000 tests</td><td>Ian Griffiths</td><td><span class="chip" style="background:#14b8a6">Architecture</span></td><td><a href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=15000s" target="_blank">▶ 04:10</a></td></tr>
+<tr class="sess"><td>10</td><td class="t">04:40</td><td>Feature flags and OpenFeature</td><td>André Silva (CNCF)</td><td><span class="chip" style="background:#eab308">Cloud</span></td><td><a href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=16800s" target="_blank">▶ 04:40</a></td></tr>
+<tr class="sess"><td>11</td><td class="t">05:10</td><td>Voice-powered ESP32 watch (Claude Code)</td><td>Ed Charbeneau</td><td><span class="chip" style="background:#ec4899">AI</span></td><td><a href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=18600s" target="_blank">▶ 05:10</a></td></tr>
+<tr class="sess"><td>12</td><td class="t">05:40</td><td>AI workflows + Uno Platform Studio</td><td>Sam</td><td><span class="chip" style="background:#ec4899">AI</span></td><td><a href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=20400s" target="_blank">▶ 05:40</a></td></tr>
+<tr class="sess"><td>13</td><td class="t">06:12</td><td>Clean Architecture and the modular monolith</td><td>Steve Smith</td><td><span class="chip" style="background:#14b8a6">Architecture</span></td><td><a href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=22320s" target="_blank">▶ 06:12</a></td></tr>
+<tr class="sess"><td>14</td><td class="t">06:42</td><td>How LLMs work (Markov to transformers)</td><td>Otto Dobretsberger</td><td><span class="chip" style="background:#ec4899">AI</span></td><td><a href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=24120s" target="_blank">▶ 06:42</a></td></tr>
+<tr class="sess"><td>15</td><td class="t">07:14</td><td>AI Architecture &amp; DevOps</td><td>Jeffrey Palermo</td><td><span class="chip" style="background:#ec4899">AI</span></td><td><a href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=26040s" target="_blank">▶ 07:14</a></td></tr>
+<tr class="sess"><td>16</td><td class="t">07:47</td><td>Godot + C# 15</td><td>Michael Hawker</td><td><span class="chip" style="background:#f59e0b">Client</span></td><td><a href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=28020s" target="_blank">▶ 07:47</a></td></tr>
+<tr class="sess"><td>17</td><td class="t">08:14</td><td>What Not to AI: the architect&#x27;s role</td><td>Michael Washington</td><td><span class="chip" style="background:#ec4899">AI</span></td><td><a href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=29640s" target="_blank">▶ 08:14</a></td></tr>
+<tr class="sess"><td>18</td><td class="t">08:45</td><td>MAUI offline: sync and CoreCLR</td><td>Paul</td><td><span class="chip" style="background:#f59e0b">Client</span></td><td><a href="https://www.youtube.com/watch?v=TF6qzdKwl84&t=31500s" target="_blank">▶ 08:45</a></td></tr>
+</table></details>
+<details><summary>Day 4 · Community Day 2 (finale)<span>18 sessions · November 13, 2026</span></summary><table>
+<tr><th>#</th><th>Stream</th><th>Session</th><th>Speaker</th><th>Topic</th><th></th></tr>
+<tr class="sess"><td>1</td><td class="t">00:10</td><td>One Codebase, Two Worlds (Blazor + MAUI)</td><td>Shriram Shankaran (Syncfusion)</td><td><span class="chip" style="background:#f59e0b">Client</span></td><td><a href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=600s" target="_blank">▶ 00:10</a></td></tr>
+<tr class="sess"><td>2</td><td class="t">00:41</td><td>AI-powered community platform (append-only ledger)</td><td>AC (Mumbai)</td><td><span class="chip" style="background:#ec4899">AI</span></td><td><a href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=2460s" target="_blank">▶ 00:41</a></td></tr>
+<tr class="sess"><td>3</td><td class="t">01:10</td><td>Catching up with C# 9–14</td><td>Filip Ekberg</td><td><span class="chip" style="background:#6366f1">C#</span></td><td><a href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=4200s" target="_blank">▶ 01:10</a></td></tr>
+<tr class="sess"><td>4</td><td class="t">01:41</td><td>The dual-write antipattern: outbox, CDC, saga</td><td>Barry Stahl</td><td><span class="chip" style="background:#14b8a6">Architecture</span></td><td><a href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=6060s" target="_blank">▶ 01:41</a></td></tr>
+<tr class="sess"><td>5</td><td class="t">02:10</td><td>Foldables with Avalonia</td><td>Javier Suárez</td><td><span class="chip" style="background:#f59e0b">Client</span></td><td><a href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=7800s" target="_blank">▶ 02:10</a></td></tr>
+<tr class="sess"><td>6</td><td class="t">02:44</td><td>A VS Code extension on a .NET analyzer</td><td>Erik Ejlskov Jensen</td><td><span class="chip" style="background:#eab308">Cloud</span></td><td><a href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=9840s" target="_blank">▶ 02:44</a></td></tr>
+<tr class="sess"><td>7</td><td class="t">03:11</td><td>Property-based and snapshot testing</td><td>Davide Bellone</td><td><span class="chip" style="background:#14b8a6">Architecture</span></td><td><a href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=11460s" target="_blank">▶ 03:11</a></td></tr>
+<tr class="sess"><td>8</td><td class="t">03:39</td><td>ASP.NET Core 11 + OpenTelemetry</td><td>Martin Costello (Grafana)</td><td><span class="chip" style="background:#eab308">Cloud</span></td><td><a href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=13140s" target="_blank">▶ 03:39</a></td></tr>
+<tr class="sess"><td>9</td><td class="t">04:11</td><td>TSCLR / JSX Core / AstroSharp</td><td>David</td><td><span class="chip" style="background:#22c55e">Web</span></td><td><a href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=15060s" target="_blank">▶ 04:11</a></td></tr>
+<tr class="sess"><td>10</td><td class="t">04:39</td><td>StackExchange.Redis v4</td><td>Marc Gravell</td><td><span class="chip" style="background:#3b82f6">Data</span></td><td><a href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=16740s" target="_blank">▶ 04:39</a></td></tr>
+<tr class="sess"><td>11</td><td class="t">05:09</td><td>Durable execution: Temporal for AI agents</td><td>Cecil Phillip</td><td><span class="chip" style="background:#ec4899">AI</span></td><td><a href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=18540s" target="_blank">▶ 05:09</a></td></tr>
+<tr class="sess"><td>12</td><td class="t">05:40</td><td>C# 15 rough edges</td><td>Sadukie Dutkiewicz</td><td><span class="chip" style="background:#6366f1">C#</span></td><td><a href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=20400s" target="_blank">▶ 05:40</a></td></tr>
+<tr class="sess"><td>13</td><td class="t">06:10</td><td>BlazorKit (Oqtane)</td><td>Shaun Walker</td><td><span class="chip" style="background:#22c55e">Web</span></td><td><a href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=22200s" target="_blank">▶ 06:10</a></td></tr>
+<tr class="sess"><td>14</td><td class="t">06:42</td><td>Pulumi: infrastructure as real code</td><td>Cam Soper</td><td><span class="chip" style="background:#eab308">Cloud</span></td><td><a href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=24120s" target="_blank">▶ 06:42</a></td></tr>
+<tr class="sess"><td>15</td><td class="t">07:11</td><td>Terraform and Bicep: governance</td><td>Mike Benkovich</td><td><span class="chip" style="background:#eab308">Cloud</span></td><td><a href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=25860s" target="_blank">▶ 07:11</a></td></tr>
+<tr class="sess"><td>16</td><td class="t">07:41</td><td>Orleans: distributed systems</td><td>Ryan</td><td><span class="chip" style="background:#14b8a6">Architecture</span></td><td><a href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=27660s" target="_blank">▶ 07:41</a></td></tr>
+<tr class="sess"><td>17</td><td class="t">08:12</td><td>Oracle + .NET 11: vectors, Deep Data Security</td><td>Alex Keh</td><td><span class="chip" style="background:#3b82f6">Data</span></td><td><a href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=29520s" target="_blank">▶ 08:12</a></td></tr>
+<tr class="sess"><td>18</td><td class="t">08:45</td><td>End-to-end testing: Selenium + axe + ZAP</td><td>Sultan (Lombiq)</td><td><span class="chip" style="background:#14b8a6">Architecture</span></td><td><a href="https://www.youtube.com/watch?v=utUNTsYMkWs&t=31500s" target="_blank">▶ 08:45</a></td></tr>
+</table></details>
+<h2>On-demand premieres (9 videos)</h2><div class="prem">
+<div class="pr"><a href="https://www.youtube.com/watch?v=vZibbAH3xiY" target="_blank">System.Text.Json in .NET 11</a><div class="m">Eirik Tsarpalis · 18:22</div><div class="d">Union types and type classifiers in STJ; closed hierarchies; generic converters; 60 PRs: 17 features, 19 fixes</div></div>
+<div class="pr"><a href="https://www.youtube.com/watch?v=fa_rzHLYU_E" target="_blank">How We Brought CoreCLR to MAUI and Mobile</a><div class="m">Jonathan Peppers · 28:10</div><div class="d">The Mono → CoreCLR story; ReadyToRun from .mibc profiles; interpreter on iOS; Native AOT on Android</div></div>
+<div class="pr"><a href="https://www.youtube.com/watch?v=H54iAyM08VM" target="_blank">Securing NuGet Dependencies in the Age of AI</a><div class="m">Jon Douglas · 21:30</div><div class="d">Package cooldown, staged publishing, trusted publishing at 41%, MCP supply-chain audit</div></div>
+<div class="pr"><a href="https://www.youtube.com/watch?v=ongDevKLRxM" target="_blank">Small Models, Big .NET Energy</a><div class="m">Bruno Capuano · 26:39</div><div class="d">Foundry Local: streaming STT, a speech-normalization model, decision models without an LLM</div></div>
+<div class="pr"><a href="https://www.youtube.com/watch?v=Dq8fcig5-Gk" target="_blank">Beyond Localhost: .NET Agents in Foundry</a><div class="m">Bruno Capuano · 28:24</div><div class="d">Agent path: 10 lines → HTTP → azd deploy to Foundry; versions, A/B, traces, voice mode</div></div>
+<div class="pr"><a href="https://www.youtube.com/watch?v=OoALkRag2tY" target="_blank">Protect your PC from AI coding agents</a><div class="m">Jay (Microsoft) · 29:08</div><div class="d">«Permission to run» ≠ «permission to reach»; 3 sandboxing models for Copilot CLI</div></div>
+<div class="pr"><a href="https://www.youtube.com/watch?v=FYGBT08-N48" target="_blank">Less Chat, More Action: AI-Powered MAUI</a><div class="m">Gerald Versluis · 34:38</div><div class="d">Essentials.AI: on-device models (Gemini Nano / Apple Intelligence), AI attributes as tools</div></div>
+<div class="pr"><a href="https://www.youtube.com/watch?v=7EXrTrcJ7zA" target="_blank">AI Desk Companion with M5Stack</a><div class="m">Bruno Capuano · 25:43</div><div class="d">Stack-chan robot + C# MCP server + Foundry; ESP32 telemetry visible in Aspire</div></div>
+<div class="pr"><a href="https://www.youtube.com/watch?v=fKnZotxlEec" target="_blank">Test Smarter: AI-Assisted Testing</a><div class="m">McKenna Barlow · 27:36</div><div class="d">VS Test Agent found a real bug from the README; assertion-quality skill; MTP + hot reload</div></div>
+</div>
+<footer>Assembled automatically from the ASR captions of 4 mega-streams and 9 premieres; names normalized, timecodes approximate (±2–3 min). Transcripts: yt_cap/day1–4, yt_cap/premieres. Dashboard generated Nov 16, 2026. Russian version: dotnetconf2026-dashboard.html</footer>
+</div><script>
+(function(){
+  var tip=document.getElementById('tip');
+  document.querySelectorAll('.blk').forEach(function(b){
+    b.addEventListener('mouseenter',function(){
+      tip.innerHTML='<b>'+b.dataset.t+'</b><span>'+b.dataset.s+' · '+b.dataset.m+' min · stream '+b.dataset.o+'</span>';
+      tip.style.display='block';
+    });
+    b.addEventListener('mousemove',function(e){
+      var x=Math.min(e.clientX+16,window.innerWidth-tip.offsetWidth-10);
+      var y=Math.min(e.clientY+16,window.innerHeight-tip.offsetHeight-10);
+      tip.style.left=x+'px';tip.style.top=y+'px';
+    });
+    b.addEventListener('mouseleave',function(){tip.style.display='none';});
+  });
+  document.getElementById('q').addEventListener('input',function(){
+    var q=this.value.toLowerCase();
+    document.querySelectorAll('tr.sess').forEach(function(r){
+      r.style.display=r.textContent.toLowerCase().includes(q)?'':'none';
+    });
+  });
+})();
+</script></body></html>
